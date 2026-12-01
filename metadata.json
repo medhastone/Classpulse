@@ -1,0 +1,6 @@
+{
+  "name": "ClassPulse",
+  "description": "Every Class. Every Student. Every Parent Informed. Simple coaching attendance and parent communication app for coaching institutes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
