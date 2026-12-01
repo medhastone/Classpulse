@@ -237,8 +237,8 @@ export function ParentNotificationsView() {
                 </div>
 
                 {/* Formatted Notification Body */}
-                <div className="mt-3 p-4 rounded-xl bg-[#F7F8F6] dark:bg-slate-950 border border-[#E2E8E4] dark:border-slate-800">
-                  <p className="text-sm text-[#202B25] dark:text-slate-200 whitespace-pre-line leading-relaxed">
+                <div className="mt-3.5 p-4 rounded-xl bg-[#F7F8F6] dark:bg-slate-950 border border-[#E2E8E4] dark:border-slate-800">
+                  <p className="text-sm sm:text-base text-[#202B25] dark:text-slate-200 whitespace-pre-line leading-relaxed">
                     {n.message}
                   </p>
                 </div>
@@ -246,33 +246,33 @@ export function ParentNotificationsView() {
                 {/* Parent Reply Status or Structured 3-Option Confirmation Buttons */}
                 {n.replyText ? (
                   <div className="mt-4 space-y-2.5">
-                    <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50">
+                    <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">
                           <CheckCircle2 className="w-4 h-4" />
                           Your Confirmation Sent
                         </span>
                         {n.repliedAt && (
-                          <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
-                            <Clock className="w-3.5 h-3.5" />
+                          <span className="inline-flex items-center gap-1 text-xs sm:text-sm text-emerald-700 dark:text-emerald-400">
+                            <Clock className="w-4 h-4" />
                             Responded at {n.repliedAt}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm font-semibold text-[#202B25] dark:text-white mt-1">
+                      <p className="text-base font-bold text-[#202B25] dark:text-white mt-1.5">
                         “{n.replyText}”
                       </p>
                     </div>
 
                     {/* Teacher Arrival Verification Notice when Parent Reported Arrival */}
                     {n.arrivalVerificationStatus === 'pending_teacher_confirmation' && (
-                      <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-2.5">
-                        <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
-                        <div className="text-xs text-amber-900 dark:text-amber-200">
+                      <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-2.5">
+                        <ShieldAlert className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <div className="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
                           <p className="font-bold">
                             Waiting for Teacher Confirmation in Class
                           </p>
-                          <p className="mt-0.5">
+                          <p className="mt-1 leading-relaxed">
                             Your report that {n.studentName || 'your child'} has reached coaching has been sent to the teacher. For student safety, the attendance record will change only after the teacher confirms arrival in class.
                           </p>
                         </div>
@@ -280,14 +280,14 @@ export function ParentNotificationsView() {
                     )}
 
                     {n.arrivalVerificationStatus === 'confirmed_present' && (
-                      <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                      <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300">
                         <UserCheck className="w-4 h-4 shrink-0" />
                         Teacher confirmed {n.studentName || 'your child'} reached class and updated the attendance record.
                       </div>
                     )}
 
                     {n.arrivalVerificationStatus === 'kept_absent' && (
-                      <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center gap-2 text-xs font-semibold text-rose-800 dark:text-rose-300">
+                      <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center gap-2 text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300">
                         <ShieldAlert className="w-4 h-4 shrink-0" />
                         Teacher checked the classroom and confirmed {n.studentName || 'your child'} is not present. Coaching staff will contact you shortly.
                       </div>
@@ -296,8 +296,8 @@ export function ParentNotificationsView() {
                 ) : (
                   (n.needsReply || isAbsenceAlert) && (
                     <div className="mt-4 pt-4 border-t border-[#E2E8E4] dark:border-slate-800 space-y-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#57685E] dark:text-slate-400 flex items-center gap-1.5">
-                        <MessageSquare className="w-3.5 h-3.5 text-[#26734D] dark:text-emerald-400" />
+                      <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#57685E] dark:text-slate-400 flex items-center gap-1.5">
+                        <MessageSquare className="w-4 h-4 text-[#26734D] dark:text-emerald-400" />
                         Tap one option below to confirm immediately:
                       </p>
 
@@ -309,16 +309,16 @@ export function ParentNotificationsView() {
                             type="button"
                             disabled={submittingId === n.id}
                             onClick={() => handleStructuredReply(n.id, opt.label, opt.key)}
-                            className={`px-4 py-3 rounded-xl border text-left transition-all ${
+                            className={`px-4 py-3.5 rounded-xl border text-left transition-all min-h-[56px] ${
                               opt.requiresTeacherVerification
                                 ? 'border-amber-300 dark:border-amber-800 bg-amber-50/70 hover:bg-amber-100/80 dark:bg-amber-950/20 dark:hover:bg-amber-950/40 text-amber-950 dark:text-amber-200'
                                 : 'border-[#26734D]/30 dark:border-emerald-800 bg-[#26734D]/5 hover:bg-[#26734D]/15 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 text-[#202B25] dark:text-white'
                             }`}
                           >
-                            <span className="block text-sm font-bold">
+                            <span className="block text-sm sm:text-base font-bold">
                               [{opt.buttonText}]
                             </span>
-                            <span className="block text-[11px] text-[#57685E] dark:text-slate-400 mt-0.5">
+                            <span className="block text-xs text-[#57685E] dark:text-slate-400 mt-0.5">
                               {opt.requiresTeacherVerification
                                 ? 'Requests teacher verification in class'
                                 : 'Notifies teacher & records your response'}
@@ -328,7 +328,7 @@ export function ParentNotificationsView() {
                       </div>
 
                       {/* Optional Custom Note */}
-                      <div className="flex gap-2 pt-1">
+                      <div className="flex flex-col sm:flex-row gap-2 pt-1">
                         <input
                           type="text"
                           value={replyDrafts[n.id] || ''}
@@ -336,16 +336,16 @@ export function ParentNotificationsView() {
                             setReplyDrafts((prev) => ({ ...prev, [n.id]: e.target.value }))
                           }
                           placeholder="Or write a custom reply for the teacher..."
-                          className="flex-1 px-3.5 py-2 rounded-lg border border-[#E2E8E4] dark:border-slate-800 bg-[#F7F8F6] dark:bg-slate-950 text-xs text-[#202B25] dark:text-white focus:outline-none focus:border-[#26734D]"
+                          className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-slate-800 bg-[#F7F8F6] dark:bg-slate-950 text-sm text-[#202B25] dark:text-white focus:outline-none focus:border-[#26734D] min-h-[46px]"
                         />
                         <button
                           type="button"
                           disabled={submittingId === n.id}
                           onClick={() => handleCustomReply(n.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#26734D] hover:bg-[#1F5E3F] text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#26734D] hover:bg-[#1F5E3F] text-white text-sm font-semibold transition-colors min-h-[46px]"
                         >
-                          <Send className="w-3.5 h-3.5" />
-                          Send
+                          <Send className="w-4 h-4" />
+                          Send Reply
                         </button>
                       </div>
                     </div>

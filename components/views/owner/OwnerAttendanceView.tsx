@@ -974,14 +974,14 @@ export function AttendanceMarkerPanel({
                               : 'bg-[#B86E00]/[0.03]'
                       }`}
                     >
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                         {/* Left: Student Name, Student ID, Status Indicator & Audit Info */}
-                        <div className="min-w-0 space-y-1">
+                        <div className="min-w-0 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-base font-bold text-[#202B25] dark:text-[#EDF3EF]">
+                            <p className="text-base sm:text-lg font-bold text-[#202B25] dark:text-[#EDF3EF]">
                               {student.fullName}
                             </p>
-                            <span className="inline-flex items-center rounded-md bg-[#F7F8F6] dark:bg-[#101714] px-2 py-0.5 text-xs font-bold text-[#26734D] dark:text-[#69C996] border border-[#E2E7E4] dark:border-[#25342C]">
+                            <span className="inline-flex items-center rounded-md bg-[#F7F8F6] dark:bg-[#101714] px-2.5 py-0.5 text-xs font-bold text-[#26734D] dark:text-[#69C996] border border-[#E2E7E4] dark:border-[#25342C]">
                               ID: {student.rollNumber}
                             </span>
 
@@ -998,23 +998,23 @@ export function AttendanceMarkerPanel({
                             ) : savedRec ? (
                               savedRec.syncStatus === 'pending_sync' ? (
                                 <span className="inline-flex items-center gap-1 rounded-md bg-[#FDF3E3] px-2.5 py-0.5 text-xs font-bold text-[#B86E00] border border-[#F0D9AD]">
-                                  <CloudOff className="h-3 w-3" />
+                                  <CloudOff className="h-3.5 w-3.5" />
                                   Saved offline (waiting to sync)
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 rounded-md bg-[#E9F5EE] dark:bg-[#1A3326] px-2 py-0.5 text-[11px] font-bold text-[#1E7A4C] dark:text-[#69C996]">
-                                  <CheckCircle2 className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1 rounded-md bg-[#E9F5EE] dark:bg-[#1A3326] px-2.5 py-0.5 text-xs font-bold text-[#1E7A4C] dark:text-[#69C996]">
+                                  <CheckCircle2 className="h-3.5 w-3.5" />
                                   Saved
                                 </span>
                               )
                             ) : (
-                              <span className="inline-flex items-center rounded-md bg-[#E6F2EC] dark:bg-[#1A3326] px-2 py-0.5 text-[11px] font-semibold text-[#26734D] dark:text-[#69C996]">
+                              <span className="inline-flex items-center rounded-md bg-[#E6F2EC] dark:bg-[#1A3326] px-2.5 py-0.5 text-xs font-semibold text-[#26734D] dark:text-[#69C996]">
                                 Ready to save
                               </span>
                             )}
                           </div>
 
-                          <p className="text-xs text-[#55655C] dark:text-[#9EB0A6] tabular-nums">
+                          <p className="text-xs sm:text-sm text-[#4A5A51] dark:text-[#B0C2B8] tabular-nums leading-relaxed">
                             Parent: {student.parentName} ({student.parentPhone})
                             {entry?.arrivalTime ? ` · Arrival: ${entry.arrivalTime}` : ''}
                             {savedRec
@@ -1024,8 +1024,8 @@ export function AttendanceMarkerPanel({
 
                           {/* Show correction history summary if this student record was previously corrected */}
                           {savedRec && (savedRec.correctionCount || 0) > 0 && (
-                            <p className="text-[11px] font-semibold text-[#8C5400] dark:text-[#F0B44C] flex items-center gap-1">
-                              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                            <p className="text-xs font-semibold text-[#8C5400] dark:text-[#F0B44C] flex items-center gap-1">
+                              <ShieldCheck className="h-4 w-4 shrink-0" />
                               <span>
                                 Corrected by {savedRec.lastCorrectedBy}
                                 {savedRec.lastCorrectedAt ? ` on ${savedRec.lastCorrectedAt}` : ''}
@@ -1041,13 +1041,13 @@ export function AttendanceMarkerPanel({
                         </div>
 
                         {/* Right: Large Touch-Friendly Present (Green), Absent (Red), Late (Amber) Buttons */}
-                        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                        <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2 shrink-0">
                           <div className="grid grid-cols-3 gap-2 w-full sm:w-auto">
                             {/* Present Button — Forest Green */}
                             <button
                               type="button"
                               onClick={() => setStudentStatus(student.id, 'present')}
-                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold border transition-all min-h-[46px] cursor-pointer ${
+                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 sm:px-4 py-3 text-sm sm:text-base font-bold border transition-all min-h-[50px] cursor-pointer ${
                                 entry?.status === 'present'
                                   ? 'bg-[#26734D] text-white border-[#26734D] shadow-sm ring-2 ring-[#26734D]/25'
                                   : 'bg-white dark:bg-[#101714] text-[#202B25] dark:text-[#EDF3EF] border-[#E2E7E4] dark:border-[#25342C] hover:border-[#26734D] hover:text-[#26734D]'
@@ -1061,7 +1061,7 @@ export function AttendanceMarkerPanel({
                             <button
                               type="button"
                               onClick={() => setStudentStatus(student.id, 'absent')}
-                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold border transition-all min-h-[46px] cursor-pointer ${
+                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 sm:px-4 py-3 text-sm sm:text-base font-bold border transition-all min-h-[50px] cursor-pointer ${
                                 entry?.status === 'absent'
                                   ? 'bg-[#C4332B] text-white border-[#C4332B] shadow-sm ring-2 ring-[#C4332B]/25'
                                   : 'bg-white dark:bg-[#101714] text-[#202B25] dark:text-[#EDF3EF] border-[#E2E7E4] dark:border-[#25342C] hover:border-[#C4332B] hover:text-[#C4332B]'
@@ -1075,7 +1075,7 @@ export function AttendanceMarkerPanel({
                             <button
                               type="button"
                               onClick={() => setStudentStatus(student.id, 'late')}
-                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold border transition-all min-h-[46px] cursor-pointer ${
+                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 sm:px-4 py-3 text-sm sm:text-base font-bold border transition-all min-h-[50px] cursor-pointer ${
                                 entry?.status === 'late'
                                   ? 'bg-[#B86E00] text-white border-[#B86E00] shadow-sm ring-2 ring-[#B86E00]/25'
                                   : 'bg-white dark:bg-[#101714] text-[#202B25] dark:text-[#EDF3EF] border-[#E2E7E4] dark:border-[#25342C] hover:border-[#B86E00] hover:text-[#B86E00]'
@@ -1092,9 +1092,9 @@ export function AttendanceMarkerPanel({
                               type="button"
                               onClick={() => setEditingSingleRecord(savedRec)}
                               title="Open authorized correction & audit log for this student"
-                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E7E4] dark:border-[#25342C] bg-[#F7F8F6] dark:bg-[#101714] px-3 py-2.5 text-xs font-bold text-[#202B25] dark:text-[#EDF3EF] hover:border-[#26734D] hover:text-[#26734D] min-h-[46px] cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E7E4] dark:border-[#25342C] bg-[#F7F8F6] dark:bg-[#101714] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#202B25] dark:text-[#EDF3EF] hover:border-[#26734D] hover:text-[#26734D] min-h-[48px] cursor-pointer whitespace-nowrap"
                             >
-                              <FileEdit className="h-3.5 w-3.5" />
+                              <FileEdit className="h-4 w-4" />
                               <span>Correct / Log</span>
                             </button>
                           ) : (
@@ -1103,7 +1103,7 @@ export function AttendanceMarkerPanel({
                                 type="button"
                                 onClick={() => clearStudentStatus(student.id)}
                                 title="Reset to Not marked"
-                                className="inline-flex items-center justify-center rounded-xl border border-[#E2E7E4] dark:border-[#25342C] bg-[#F7F8F6] dark:bg-[#101714] px-2.5 py-2.5 text-xs font-semibold text-[#55655C] hover:text-[#202B25] min-h-[46px] cursor-pointer"
+                                className="inline-flex items-center justify-center rounded-xl border border-[#E2E7E4] dark:border-[#25342C] bg-[#F7F8F6] dark:bg-[#101714] px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#55655C] hover:text-[#202B25] min-h-[48px] cursor-pointer"
                               >
                                 Clear
                               </button>
@@ -1171,33 +1171,33 @@ export function AttendanceMarkerPanel({
                 )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-2">
-                    <label className="flex items-center gap-3 cursor-pointer">
+                  <div className="space-y-2.5">
+                    <label className="flex items-start sm:items-center gap-3 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={notifyParents}
                         onChange={(e) => setNotifyParents(e.target.checked)}
-                        className="h-4 w-4 rounded border-[#C6D0CA] text-[#26734D] focus:ring-[#26734D]"
+                        className="mt-0.5 sm:mt-0 h-5 w-5 shrink-0 rounded border-[#C6D0CA] text-[#26734D] focus:ring-[#26734D]"
                       />
-                      <span className="text-sm font-medium text-[#202B25] dark:text-[#EDF3EF]">
+                      <span className="text-sm sm:text-base font-medium text-[#202B25] dark:text-[#EDF3EF]">
                         Send free In-App & Push attendance updates to parents right away
                       </span>
                     </label>
                     {notifyParents && (
-                      <label className="flex items-center gap-3 cursor-pointer pl-7">
+                      <label className="flex items-start sm:items-center gap-3 cursor-pointer pl-8">
                         <input
                           type="checkbox"
                           checked={autoLaunchWhatsApp}
                           onChange={(e) => setAutoLaunchWhatsApp(e.target.checked)}
-                          className="h-4 w-4 rounded border-[#C6D0CA] text-[#26734D] focus:ring-[#26734D]"
+                          className="mt-0.5 sm:mt-0 h-5 w-5 shrink-0 rounded border-[#C6D0CA] text-[#26734D] focus:ring-[#26734D]"
                         />
-                        <span className="text-xs font-semibold text-[#26734D] dark:text-[#69C996]">
+                        <span className="text-xs sm:text-sm font-semibold text-[#26734D] dark:text-[#69C996]">
                           Automatically launch free WhatsApp message for absent students on save (No paid API needed)
                         </span>
                       </label>
                     )}
                     {counts.unmarked > 0 && (
-                      <p className="text-xs text-[#55655C] dark:text-[#9EB0A6] pl-7">
+                      <p className="text-xs sm:text-sm text-[#55655C] dark:text-[#9EB0A6] pl-8">
                         {counts.unmarked} student{counts.unmarked === 1 ? ' is' : 's are'}{' '}
                         <strong>Not marked</strong> and will not be automatically marked Absent.
                       </p>
@@ -1208,9 +1208,9 @@ export function AttendanceMarkerPanel({
                     type="button"
                     onClick={handleSave}
                     disabled={saving || counts.marked === 0}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#26734D] px-6 py-3 text-sm font-bold text-white hover:bg-[#1E5C3D] disabled:opacity-50 transition-colors min-h-[48px] whitespace-nowrap cursor-pointer shadow-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#26734D] px-6 py-3.5 text-base font-bold text-white hover:bg-[#1E5C3D] disabled:opacity-50 transition-colors min-h-[52px] whitespace-nowrap cursor-pointer shadow-sm"
                   >
-                    <Save className="h-4 w-4" />
+                    <Save className="h-5 w-5" />
                     {saving
                       ? 'Saving attendance...'
                       : isOffline

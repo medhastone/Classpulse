@@ -47,7 +47,7 @@ export function StatusText({
   const cfg = STATUS_MAP[status];
   const Icon = cfg.Icon;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap ${cfg.colorClass}`}>
+    <span className={`inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold whitespace-nowrap ${cfg.colorClass}`}>
       <Icon className="h-4 w-4 shrink-0" />
       <span>{customLabel || cfg.label}</span>
     </span>

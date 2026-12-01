@@ -313,27 +313,39 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        {/* Compact Mobile Top Header (48px) */}
-        <header className="lg:hidden sticky top-0 z-30 h-12 bg-white/95 dark:bg-[#17211C]/95 backdrop-blur-sm border-b border-[#E2E7E4] dark:border-[#25342C] px-4 flex items-center justify-between gap-3">
+        {/* Mobile Top App Bar (56px, large readable title + quick menu & theme buttons) */}
+        <header className="lg:hidden sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#17211C]/95 backdrop-blur-md border-b border-[#E2E7E4] dark:border-[#25342C] px-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="font-display text-base font-bold text-[#26734D] dark:text-[#57B786] shrink-0">
+            <Link
+              href={`/app/${role}`}
+              className="font-display text-lg font-bold text-[#26734D] dark:text-[#57B786] shrink-0"
+            >
               ClassPulse
-            </span>
-            <span className="text-[#C6D0CA] dark:text-[#35483E]" aria-hidden="true">
+            </Link>
+            <span className="text-[#C6D0CA] dark:text-[#35483E] font-medium" aria-hidden="true">
               /
             </span>
-            <span className="text-sm font-medium text-[#202B25] dark:text-[#EDF3EF] truncate">
+            <span className="text-base font-semibold text-[#202B25] dark:text-[#EDF3EF] truncate">
               {title}
             </span>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label="Switch light or dark theme"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-[#55655C] dark:text-[#9EB0A6] hover:bg-[#F0F4F1] dark:hover:bg-[#25342C]"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-[#55655C] dark:text-[#9EB0A6] hover:bg-[#F0F4F1] dark:hover:bg-[#25342C]"
             >
-              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              aria-label="Open navigation and role switcher"
+              className="flex h-11 px-3 items-center justify-center gap-1.5 rounded-xl bg-[#ECF5F0] dark:bg-[#1A3326] text-xs font-bold text-[#26734D] dark:text-[#63C794] capitalize"
+            >
+              <Menu className="h-4 w-4 shrink-0" />
+              <span>{role}</span>
             </button>
           </div>
         </header>
@@ -341,15 +353,15 @@ export function AppShell({
         {/* Desktop Subtle Top Bar */}
         <div className="hidden lg:flex h-16 items-center justify-between border-b border-[#E2E7E4] dark:border-[#25342C] bg-white dark:bg-[#17211C] px-8">
           <div className="flex items-center gap-2 text-sm min-w-0">
-            <span className="text-[#55655C] dark:text-[#9EB0A6] capitalize">{role} area</span>
+            <span className="text-[#55655C] dark:text-[#9EB0A6] capitalize font-medium">{role} area</span>
             <span className="text-[#C6D0CA] dark:text-[#35483E]" aria-hidden="true">
               /
             </span>
-            <h1 className="font-display text-base font-semibold text-[#202B25] dark:text-[#EDF3EF] truncate">
+            <h1 className="font-display text-lg font-bold text-[#202B25] dark:text-[#EDF3EF] truncate">
               {title}
             </h1>
           </div>
-          <div className="flex items-center gap-4 text-sm text-[#55655C] dark:text-[#9EB0A6]">
+          <div className="flex items-center gap-4 text-sm font-medium text-[#55655C] dark:text-[#9EB0A6]">
             <span>{institute?.name}</span>
             {institute?.academicSession && (
               <>
@@ -361,48 +373,50 @@ export function AppShell({
         </div>
 
         {/* Scrollable Workspace Body */}
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
-          {/* Clearly Separated Demo Account Banner showing active Demo Role Identity & Permissions */}
+        <main className="flex-1 mx-auto w-full max-w-6xl px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 lg:pb-10">
+          {/* Mobile-Friendly Demo Account Banner showing active Demo Role Identity & 1-Tap Role Switcher */}
           {isDemoMode && (
-            <div className="mb-6 rounded-2xl bg-[#ECF5F0] dark:bg-[#162C21] border border-[#C7E0D2] dark:border-[#274B38] px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="text-xs sm:text-sm text-[#202B25] dark:text-[#EDF3EF] space-y-0.5">
+            <div className="mb-6 rounded-2xl bg-[#ECF5F0] dark:bg-[#162C21] border border-[#C7E0D2] dark:border-[#274B38] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+              <div className="text-sm text-[#202B25] dark:text-[#EDF3EF] space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-[#26734D] dark:text-[#63C794] uppercase tracking-wider text-xs">
+                  <span className="font-bold text-[#26734D] dark:text-[#63C794] uppercase tracking-wider text-xs">
                     Demo Account ({role})
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-bold text-base">
                     {currentDemoAccount?.fullName} ({currentDemoAccount?.phone})
                   </span>
                 </div>
-                <p className="text-xs text-[#55655C] dark:text-[#9EB0A6]">
+                <p className="text-xs sm:text-sm text-[#4A5A51] dark:text-[#B0C2B8]">
                   {currentDemoAccount?.subtitle} · Sample data stays in this browser only.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {(['owner', 'teacher', 'parent'] as const).map((r) => {
-                  const acc = demoAccounts.find((a) => a.role === r);
-                  return (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => handleRoleSwitch(r)}
-                      className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors min-h-[34px] capitalize ${
-                        role === r
-                          ? 'bg-[#26734D] text-white'
-                          : 'bg-white dark:bg-[#17211C] border border-[#C7E0D2] dark:border-[#274B38] text-[#202B25] dark:text-[#EDF3EF] hover:border-[#26734D]'
-                      }`}
-                    >
-                      {r}: {acc?.fullName.split(' ')[0]}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2">
+                  {(['owner', 'teacher', 'parent'] as const).map((r) => {
+                    const acc = demoAccounts.find((a) => a.role === r);
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => handleRoleSwitch(r)}
+                        className={`rounded-xl px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors min-h-[42px] capitalize text-center ${
+                          role === r
+                            ? 'bg-[#26734D] text-white shadow-xs'
+                            : 'bg-white dark:bg-[#17211C] border border-[#C7E0D2] dark:border-[#274B38] text-[#202B25] dark:text-[#EDF3EF] hover:border-[#26734D]'
+                        }`}
+                      >
+                        {r}: {acc?.fullName.split(' ')[0]}
+                      </button>
+                    );
+                  })}
+                </div>
                 <button
                   type="button"
                   onClick={resetDemoData}
-                  className="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-[#17211C] border border-[#C7E0D2] dark:border-[#274B38] px-2.5 py-1.5 text-xs font-medium text-[#55655C] dark:text-[#9EB0A6] hover:text-[#202B25] min-h-[34px]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white dark:bg-[#17211C] border border-[#C7E0D2] dark:border-[#274B38] px-3 py-2 text-xs sm:text-sm font-semibold text-[#55655C] dark:text-[#9EB0A6] hover:text-[#202B25] min-h-[42px]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Reset
+                  <RotateCcw className="h-4 w-4" />
+                  Reset Demo
                 </button>
               </div>
             </div>
@@ -425,14 +439,20 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center h-full px-1 transition-colors ${
+                className={`relative flex flex-col items-center justify-center h-full px-1 transition-colors ${
                   active
-                    ? 'text-[#26734D] dark:text-[#63C794]'
-                    : 'text-[#55655C] dark:text-[#9EB0A6]'
+                    ? 'text-[#26734D] dark:text-[#63C794] font-bold'
+                    : 'text-[#4A5A51] dark:text-[#B0C2B8] font-medium'
                 }`}
               >
+                {active && (
+                  <span
+                    className="absolute top-0 inset-x-3 h-0.5 rounded-b-full bg-[#26734D] dark:bg-[#63C794]"
+                    aria-hidden="true"
+                  />
+                )}
                 <Icon className="h-5 w-5 shrink-0" />
-                <span className="mt-1 text-[11px] font-medium leading-none truncate max-w-full">
+                <span className="mt-1 text-xs leading-none truncate max-w-full">
                   {item.shortLabel}
                 </span>
               </Link>
@@ -442,14 +462,14 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setMoreOpen(true)}
-            className={`flex flex-col items-center justify-center h-full px-1 transition-colors ${
+            className={`relative flex flex-col items-center justify-center h-full px-1 transition-colors ${
               moreOpen
-                ? 'text-[#26734D] dark:text-[#63C794]'
-                : 'text-[#55655C] dark:text-[#9EB0A6]'
+                ? 'text-[#26734D] dark:text-[#63C794] font-bold'
+                : 'text-[#4A5A51] dark:text-[#B0C2B8] font-medium'
             }`}
           >
             <Menu className="h-5 w-5 shrink-0" />
-            <span className="mt-1 text-[11px] font-medium leading-none">More</span>
+            <span className="mt-1 text-xs leading-none">More</span>
           </button>
         </div>
       </nav>
@@ -457,43 +477,43 @@ export function AppShell({
       {/* Mobile More & Role Switcher Sheet */}
       {moreOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex items-end bg-black/45"
+          className="lg:hidden fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-[1px]"
           role="dialog"
           aria-modal="true"
           aria-label="More navigation and role options"
         >
           <div className="fixed inset-0" onClick={() => setMoreOpen(false)} aria-hidden="true" />
-          <div className="relative z-10 w-full max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white dark:bg-[#17211C] border-t border-[#E2E7E4] dark:border-[#25342C] p-5 pb-8">
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#D5DDD8] dark:bg-[#2E3F36]" />
+          <div className="relative z-10 w-full max-h-[88vh] overflow-y-auto rounded-t-3xl bg-white dark:bg-[#17211C] border-t border-[#E2E7E4] dark:border-[#25342C] p-5 pb-8">
+            <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-[#D5DDD8] dark:bg-[#2E3F36]" />
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-base font-semibold text-[#202B25] dark:text-[#EDF3EF]">
+                <p className="text-lg font-bold text-[#202B25] dark:text-[#EDF3EF]">
                   {institute?.name || 'ClassPulse'}
                 </p>
-                <p className="text-xs text-[#55655C] dark:text-[#9EB0A6] capitalize">{role} menu</p>
+                <p className="text-sm text-[#55655C] dark:text-[#9EB0A6] capitalize">{role} menu</p>
               </div>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
                 aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-[#55655C] hover:bg-[#F0F4F1] dark:hover:bg-[#25342C]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl text-[#55655C] hover:bg-[#F0F4F1] dark:hover:bg-[#25342C]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {canSwitchRoles && (
-              <div className="mb-4">
-                <p className="text-xs font-medium text-[#55655C] dark:text-[#9EB0A6] mb-1.5">
+              <div className="mb-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#55655C] dark:text-[#9EB0A6] mb-2">
                   {isDemoMode ? 'Test Demo Account Role' : 'Switch view'}
                 </p>
-                <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F0F3EE] dark:bg-[#101714] p-1">
+                <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#F0F3EE] dark:bg-[#101714] p-1.5">
                   {(['owner', 'teacher', 'parent'] as const).map((r) => (
                     <button
                       key={r}
                       type="button"
                       onClick={() => handleRoleSwitch(r)}
-                      className={`rounded-lg py-2 text-xs font-medium capitalize min-h-[38px] ${
+                      className={`rounded-lg py-2.5 text-sm font-semibold capitalize min-h-[44px] ${
                         role === r
                           ? 'bg-white dark:bg-[#24342B] text-[#202B25] dark:text-[#EDF3EF] shadow-xs'
                           : 'text-[#55655C] dark:text-[#9EB0A6]'
@@ -509,7 +529,7 @@ export function AppShell({
                     aria-label="Viewing as teacher"
                     value={activeTeacherId}
                     onChange={(e) => setActiveTeacherId(e.target.value)}
-                    className="mt-2 w-full rounded-xl bg-[#F7F8F6] dark:bg-[#101714] border border-[#E2E7E4] dark:border-[#25342C] px-3 py-2.5 text-sm text-[#202B25] dark:text-[#EDF3EF]"
+                    className="mt-2.5 w-full rounded-xl bg-[#F7F8F6] dark:bg-[#101714] border border-[#E2E7E4] dark:border-[#25342C] px-3.5 py-3 text-base font-medium text-[#202B25] dark:text-[#EDF3EF] min-h-[48px]"
                   >
                     {teachers.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -524,7 +544,7 @@ export function AppShell({
                     aria-label="Viewing as parent"
                     value={activeParentId}
                     onChange={(e) => setActiveParentId(e.target.value)}
-                    className="mt-2 w-full rounded-xl bg-[#F7F8F6] dark:bg-[#101714] border border-[#E2E7E4] dark:border-[#25342C] px-3 py-2.5 text-sm text-[#202B25] dark:text-[#EDF3EF]"
+                    className="mt-2.5 w-full rounded-xl bg-[#F7F8F6] dark:bg-[#101714] border border-[#E2E7E4] dark:border-[#25342C] px-3.5 py-3 text-base font-medium text-[#202B25] dark:text-[#EDF3EF] min-h-[48px]"
                   >
                     {parents.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -536,7 +556,7 @@ export function AppShell({
               </div>
             )}
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {navItems.map((item) => {
                 const active = isPathActive(item.href);
                 const Icon = item.icon;
@@ -545,7 +565,7 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMoreOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium min-h-[48px] ${
+                    className={`flex items-center gap-3.5 rounded-xl px-4 py-3.5 text-base font-semibold min-h-[52px] ${
                       active
                         ? 'bg-[#ECF5F0] dark:bg-[#1A3326] text-[#26734D] dark:text-[#63C794]'
                         : 'text-[#202B25] dark:text-[#EDF3EF] hover:bg-[#F3F6F3] dark:hover:bg-[#1E2B24]'
@@ -563,9 +583,9 @@ export function AppShell({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E7E4] dark:border-[#25342C] py-3 text-sm font-medium text-[#C4332B] min-h-[48px]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E7E4] dark:border-[#25342C] py-3.5 text-base font-semibold text-[#C4332B] min-h-[50px]"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-5 w-5" />
                 <span>Log out</span>
               </button>
             </div>

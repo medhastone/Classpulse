@@ -1,6 +1,23 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.96875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.21875rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.65rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
+}
+
 @layer base {
   :root {
     --font-dm-sans: "DM Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -11,8 +28,8 @@
     --cp-bg: #F7F8F6;
     --cp-surface: #FFFFFF;
     --cp-text: #202B25;
-    --cp-muted: #55655C;
-    --cp-border: #E2E7E4;
+    --cp-muted: #4A5A51;
+    --cp-border: #DCE3DF;
   }
 
   .dark {
@@ -21,15 +38,31 @@
     --cp-bg: #101714;
     --cp-surface: #17211C;
     --cp-text: #EDF3EF;
-    --cp-muted: #9EB0A6;
+    --cp-muted: #B0C2B8;
     --cp-border: #25342C;
   }
 
   html {
     font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.55;
     background-color: var(--cp-bg);
     color: var(--cp-text);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.55;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -40,6 +73,23 @@
     font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
+
+  /* Ensure comfortable touch targets and legible 16px+ font size on mobile form controls */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+      min-height: 46px;
+    }
+  }
+}
+
+/* Boost legacy micro-text classes so all labels, badges, and metadata remain clearly readable */
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
 }
 
 .tabular-nums {
